@@ -23,7 +23,6 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#include "action.h"
 #include "quantum/color.h"
 
 typedef struct PACKED
@@ -82,6 +81,7 @@ void backlight_timer_enable(void);
 void backlight_timer_disable(void);
 
 void backlight_set_suspend_state(bool state);
+void backlight_set_indicator_state(uint8_t state);
 
 // This should not be called from an interrupt
 // (eg. from a timer interrupt).
@@ -113,4 +113,11 @@ void backlight_color_2_sat_decrease(void);
 
 void backlight_test_led( uint8_t index, bool red, bool green, bool blue );
 void backlight_debug_led(bool state);
-void backlight_device_indication(uint8_t value);
+
+
+// ABG:
+void backlight_set_color( int index, uint8_t red, uint8_t green, uint8_t blue );
+void backlight_set_color_all( uint8_t red, uint8_t green, uint8_t blue );
+void backlight_set_key_hit(uint8_t row, uint8_t column);
+
+backlight_config g_config;
